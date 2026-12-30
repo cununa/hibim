@@ -4,3 +4,4 @@ dist
 .env.local
 preview
 hibim-source.tar.gz
+hibim.bundle
