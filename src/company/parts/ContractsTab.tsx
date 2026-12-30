@@ -1,4 +1,6 @@
 // 계약·서류 탭: 확정자별 계약 작성·회사 서명, 필요 서류 체크리스트, CV 내보내기
+import { payOrTbd } from '@/lib/format'
+import { termsOf } from '@/lib/terms'
 import { useState } from 'react'
 import { api } from '@/api'
 import { useQuery } from '@/lib/useQuery'
@@ -42,14 +44,14 @@ export function ContractsTab({ data, company }: { data: BoardData; company: Comp
   }
 
   function openForm(a: Application) {
-    const pos = site.positions.find((p) => p.grade === a.grade)
+    const pos = termsOf(a, site)
     const tags = benefitTags(site.benefits)
     setForm({
-      kind: '기술용역', pay: pos?.pay ?? 0, start_date: site.start_date, end_date: site.end_date,
+      kind: '기술용역', pay: 0, start_date: pos.start_date, end_date: pos.end_date,
       terms: [
         `근무지: ${site.country} ${site.region}`,
         `근무 형태: ${site.work_pattern}`,
-        `급여: 월 ${pos?.pay ?? 0}만원(세전), ${site.pay_day} 지급. 월 중 투입·종료 시 출근일 기준 일할 계산.`,
+        `급여: 당사자 간 별도 합의에 따름. ${pos.pay_day} 지급. 월 중 투입·종료 시 출근일 기준 일할 계산.`,
         tags.length ? `지원 조건: ${tags.join(', ')}` : '',
         site.benefits.housing !== 'none' && site.benefits.housing_note ? `숙소: ${site.benefits.housing_note}` : '',
         site.benefits.meals !== 'none' && site.benefits.meal_note ? `식사: ${site.benefits.meal_note}` : '',
@@ -57,7 +59,7 @@ export function ContractsTab({ data, company }: { data: BoardData; company: Comp
     })
     setEditing(a)
   }
-  const formError = form.pay < 100 ? '급여를 만원 단위 월급으로 입력해 주세요.' : !form.start_date || !form.end_date || form.end_date <= form.start_date ? '종료일은 시작일보다 뒤여야 합니다.' : null
+  const formError = form.pay !== 0 && form.pay < 100 ? '급여는 만원 단위 월급으로 적거나, 비워 두면 "별도 합의"로 들어갑니다.' : !form.start_date || !form.end_date || form.end_date <= form.start_date ? '종료일은 시작일보다 뒤여야 합니다.' : null
 
   const createContract = () => run(async () => {
     if (!editing) return
@@ -67,7 +69,7 @@ export function ContractsTab({ data, company }: { data: BoardData; company: Comp
 
   const sign = (c: Contract) => run(async () => {
     await api.db.update('contracts', c.id, { company_signed_at: nowIso() })
-    await notify(c.worker_id, '계약서가 도착했습니다', `${site.title} · ${c.kind} · ${pay(c.pay)}. 내용을 확인하고 서명해 주세요.`, '/me/work')
+    await notify(c.worker_id, '계약서가 도착했습니다', `${site.title} · ${c.kind} · 급여 ${payOrTbd(c.pay)}. 내용을 확인하고 서명해 주세요.`, '/me/work')
   }, '회사 서명을 마쳤습니다. 인력에게 서명을 요청했습니다.')
 
   const requestDocs = (a: Application) => run(async () => {
@@ -105,7 +107,7 @@ export function ContractsTab({ data, company }: { data: BoardData; company: Comp
                 </div>
                 {c ? (
                   <div className="small sub">
-                    {c.kind === '근로계약' ? '근로계약(직접 고용)' : '기술용역'} · {pay(c.pay)} · {ymd(c.start_date)}–{ymd(c.end_date)}
+                    {c.kind === '근로계약' ? '근로계약(직접 고용)' : '기술용역'} · 급여 {payOrTbd(c.pay)} · {ymd(c.start_date)}–{ymd(c.end_date)}
                     {c.company_signed_at && <> · 회사 서명 {ymd(c.company_signed_at)}</>}{c.worker_signed_at && <> · 인력 서명 {ymd(c.worker_signed_at)}</>}
                   </div>
                 ) : <div className="small muted">계약서가 아직 없습니다.</div>}
@@ -135,7 +137,7 @@ export function ContractsTab({ data, company }: { data: BoardData; company: Comp
         <div className="form">
           <div className="form-row">
             <Field label="계약 종류"><Select id="contract-kind" value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as Contract['kind'] })} options={[{ value: '기술용역', label: '기술용역' }, { value: '근로계약', label: '근로계약(직접 고용)' }]} /></Field>
-            <Field label="급여(만원/월)"><Input id="contract-pay" type="number" min={0} step={10} value={form.pay || ''} onChange={(e) => setForm({ ...form, pay: Number(e.target.value) || 0 })} /></Field>
+            <Field label="급여(만원/월, 선택)" hint="비워 두면 계약서에 '별도 합의'로 들어갑니다. 금액은 사이트 밖에서 정해도 됩니다."><Input id="contract-pay" type="number" min={0} step={10} value={form.pay || ''} onChange={(e) => setForm({ ...form, pay: Number(e.target.value) || 0 })} /></Field>
           </div>
           <div className="form-row">
             <Field label="시작일"><Input id="contract-start" type="date" value={form.start_date} onChange={(e) => setForm({ ...form, start_date: e.target.value })} /></Field>

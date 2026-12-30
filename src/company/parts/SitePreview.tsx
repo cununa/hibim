@@ -23,7 +23,7 @@ export function SitePreview({ site, companyName }: { site: Site; companyName: st
         <div className="site-meta">{site.trades.length ? site.trades.join(' · ') : '공종 미정'}{site.positions.length > 0 && ' · ' + site.positions.map((p) => p.grade).join('/')}</div>
         <BenefitTags benefits={site.benefits} max={6} />
         <div className="site-foot">
-          <div className="site-pay num">{payRange({ ...site, positions: site.positions.filter((p) => p.pay > 0) })}<small>세전</small></div>
+          <div className="site-pay num">{payRange({ ...site, positions: site.positions.filter((p) => p.pay > 0) })}{!site.pay_negotiable && <small>참고 범위</small>}</div>
           <div className="site-left">{seats > 0 ? `${seats}자리 남음` : '인원 미정'}</div>
         </div>
       </div>

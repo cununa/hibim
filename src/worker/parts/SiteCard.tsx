@@ -29,7 +29,7 @@ export function SiteCard({ site, company, left, fit }: { site: Site; company: st
         <div className="site-meta">{site.region} · {monthsSpan(site.start_date, site.end_date)}개월{site.tools.length ? ' · ' + site.tools.slice(0, 3).join(', ') : ''}</div>
         <BenefitTags benefits={site.benefits} max={5} />
         <div className="site-foot">
-          <div className="site-pay">{payRange(site)}<small>세전</small></div>
+          <div className="site-pay">{payRange(site)}{!site.pay_negotiable && <small>참고 범위</small>}</div>
           <div className="site-left">{left != null ? (left > 0 ? `${left}자리 남음 · ` : '자리 마감 · ') : ''}{d}</div>
         </div>
       </div>

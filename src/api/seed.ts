@@ -7,7 +7,7 @@ import type {
   Notification, Report, Grade, Sector, ToolLevel,
 } from '@/types'
 
-export const SEED_VERSION = 2
+export const SEED_VERSION = 3
 export const DEMO_PASSWORD = 'hibim1234'
 export const DEMO_ACCOUNTS = [
   { role: 'worker', email: 'worker@hibim.kr', label: '인력 (중급 · MEP)' },
@@ -778,6 +778,17 @@ export function seed(): { tables: SeedTables; auth: Record<string, { password: s
     { id: 'rp-2', reporter_id: 'u-w04', target_type: 'company', target_id: 'co-5', reason: '가입 전 상담에서 소개 수수료를 인력에게 요구했습니다.', status: 'open', resolution: '', created_at: at('2026-12-26', 9) },
     { id: 'rp-3', reporter_id: 'u-biz', target_type: 'worker', target_id: 'u-w16', reason: '면담 약속 시간에 두 번 연락 없이 나타나지 않았습니다.', status: 'open', resolution: '', created_at: at('2026-12-28', 8) },
   ]
+
+  for (const s of siteRows) if (['s-2', 's-8', 's-12'].includes(s.id)) s.pay_negotiable = true
+  // 확정된 지원은 확정 당시 조건을 굳혀 둔다 (lib/terms.ts 의 snapshotTerms 와 같은 형태)
+  for (const a of applications) {
+    const s = siteRows.find((x) => x.id === a.site_id)
+    const pos = s?.positions.find((p) => p.grade === a.grade)
+    a.agreed = a.stage === 'confirmed' && s ? {
+      pay: pos?.pay ?? 0, pay_no_housing: pos?.pay_no_housing ?? null, benefits: s.benefits, pay_day: s.pay_day,
+      work_pattern: s.work_pattern, start_date: s.start_date, end_date: s.end_date, at: a.updated_at,
+    } : null
+  }
 
   const tables: SeedTables = {
     users, contacts, worker_profiles, teams, companies, sites: siteRows, applications, offers, contracts, documents, attendance,

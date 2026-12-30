@@ -29,7 +29,7 @@ export function AttendanceTab({ data, company }: { data: BoardData; company: Com
   }, [site.id])
 
   const rowOf = (a: Application) => q.data?.rows.find((r) => r.application_id === a.id && r.month === month)
-  const monthlyOf = (a: Application) => q.data?.contracts.find((c) => c.application_id === a.id)?.pay ?? site.positions.find((p) => p.grade === a.grade)?.pay ?? 0
+  const monthlyOf = (a: Application) => q.data?.contracts.find((c) => c.application_id === a.id)?.pay ?? 0
 
   useEffect(() => {
     if (!q.data) return
@@ -104,7 +104,7 @@ export function AttendanceTab({ data, company }: { data: BoardData; company: Com
                 <div className="b-att">
                   <Field label="출근일"><Input id={`att-work-${a.id}`} type="number" min={0} step={0.5} disabled={locked} value={v.work} onChange={(e) => setV({ work: e.target.value })} /></Field>
                   <Field label="근무일수"><Input id={`att-total-${a.id}`} type="number" min={1} disabled={locked} value={v.total} onChange={(e) => setV({ total: e.target.value })} /></Field>
-                  <div><div className="field-label">일할 금액</div><div className="strong num" data-amount>{man(amount)}원</div></div>
+                  <div><div className="field-label">일할 금액</div><div className="strong num" data-amount>{monthly > 0 ? man(amount) + '원' : '별도 정산'}</div></div>
                   <div className="row" style={{ justifyContent: 'flex-end' }}>
                     {!locked && <Button size="sm" variant={r ? 'ghost' : 'primary'} disabled={busy} onClick={() => submit(a)}>{r ? '고쳐서 다시 저장' : '저장하고 확인 요청'}</Button>}
                     {r?.status === 'worker_ok' && <Button size="sm" variant="dark" disabled={busy} onClick={() => settle(r)}>정산 완료</Button>}

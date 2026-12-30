@@ -169,6 +169,7 @@ function SiteFormIn({ company }: { company: Company }) {
     >
       <VerifyBanner company={company} />
       {status === 'rejected' && <div className="errorbox b-banner" role="alert"><span><b>공고가 반려되었습니다.</b> {d.reject_reason ? `사유: ${d.reject_reason}` : ''} 고친 뒤 다시 심사를 요청해 주세요.</span></div>}
+      {status === 'open' && <div className="box b-banner">게시 중인 공고입니다. 급여 범위와 조건을 고치면 새 지원자부터 적용됩니다. 이미 확정된 사람의 조건은 확정 당시 그대로 유지됩니다.</div>}
       {status === 'review' && <div className="box box-beam b-banner">심사 중인 공고입니다. 수정해서 저장하면 수정된 내용으로 심사합니다.</div>}
       {shownProblems.length > 0 && (
         <div className="errorbox b-banner" role="alert" id="site-problems"><ul style={{ paddingLeft: 18 }}>{shownProblems.map((p) => <li key={p}>{p}</li>)}</ul></div>
@@ -227,7 +228,9 @@ function SiteFormIn({ company }: { company: Company }) {
           </Card>
 
           <Card className="form">
-            <div className="row-between"><h2>포지션</h2><span className="muted small">급여는 만원 단위 월급(세전)</span></div>
+            <div className="row-between"><h2>포지션</h2><span className="muted small">급여는 참고 범위(만원/월, 세전)</span></div>
+            <Check label="금액을 공개하지 않고 '급여 협의'로 표시" checked={!!d.pay_negotiable} onChange={(v) => set('pay_negotiable', v)} />
+            <p className="small muted">여기 적는 급여는 지원자가 참고하는 범위입니다. 실제 금액은 픽 이후 지원자와 직접 정합니다.</p>
             {d.positions.map((p, i) => {
               const m = market.get(p.grade)
               const low = !!m && p.pay > 0 && p.pay < m.med

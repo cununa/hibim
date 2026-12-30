@@ -140,15 +140,15 @@ export function SiteDetail() {
         </div></Card>
       </Section>
 
-      <Section title="등급별 포지션" right={<span className="small muted">세전 · 숙소 제공 기준</span>}>
+      <Section title="등급별 포지션" right={<span className="small muted">{site.pay_negotiable ? '급여는 픽 이후 기업과 협의' : '참고 범위(세전) · 실제 금액은 픽 이후 협의'}</span>}>
         <div className="grid2">
           {positions.map((p) => {
             const c = y ? checkPosition(y, p) : null
             return (
               <div key={p.grade} className="w-pos">
                 <div className="w-pos-head"><Pill tone="blue">{p.grade}</Pill><span className="small sub">{p.headcount}명 모집</span></div>
-                <div className="w-pos-pay">{pay(p.pay)}</div>
-                {p.pay_no_housing != null && <div className="small sub">숙소 자체 마련 시 <b className="num">{pay(p.pay_no_housing)}</b></div>}
+                <div className="w-pos-pay">{site.pay_negotiable || !p.pay ? '협의' : pay(p.pay)}</div>
+                {!site.pay_negotiable && p.pay_no_housing != null && <div className="small sub">숙소 자체 마련 시 <b className="num">{pay(p.pay_no_housing)}</b></div>}
                 <div className="small sub">총 경력 {p.min_total_years}년 · BIM {p.min_bim_years}년 이상</div>
                 {c && (c.ok ? <div className="w-ok">충족</div> : <div className="w-lack">{[c.lackTotal > 0 && `총 경력 ${c.lackTotal}년`, c.lackBim > 0 && `BIM 경력 ${c.lackBim}년`].filter(Boolean).join(' · ')} 부족</div>)}
               </div>

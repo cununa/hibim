@@ -5,8 +5,8 @@ import { api } from '@/api'
 import type { Application, Attendance, Contract, DocItem } from '@/types'
 import { useAuth } from '@/lib/auth'
 import { useQuery } from '@/lib/useQuery'
-import { nowIso, pay, prorate, today, ym, ymd } from '@/lib/format'
-import { Button, Card, Chip, Empty, ErrorBox, Field, Input, KV, Loading, Modal, Page, Pill, Section, StagePill, TextArea, useToast, type Tone } from '@/ui'
+import { nowIso, pay, payOrTbd, prorate, today, ym, ymd } from '@/lib/format'
+import { BenefitTags, Button, Card, Chip, Empty, ErrorBox, Field, Input, KV, Loading, Modal, Page, Pill, Section, StagePill, TextArea, useToast, type Tone } from '@/ui'
 import { companyLabel, errMsg, notifyCompany } from '../parts/data'
 
 const DOC_TONE: Record<DocItem['status'], [Tone, string]> = { missing: ['warn', '미제출'], uploaded: ['blue', '확인 대기'], approved: ['ok', '승인'], rejected: ['bad', '반려 · 다시 제출'] }
@@ -103,7 +103,8 @@ export function Work() {
           <div className="grow">
             <div className="small sub">{companyLabel(d.companies.get(app.company_id))}</div>
             <Link to={`/sites/${app.site_id}`} className="site-title">{site?.title ?? '현장'}</Link>
-            {site && <div className="small muted">{site.region} · {ymd(site.start_date)} – {ymd(site.end_date)} · {app.grade}</div>}
+            {site && <div className="small muted">{site.region} · {ymd((app.agreed ?? site).start_date)} – {ymd((app.agreed ?? site).end_date)} · {app.grade}</div>}
+            {app.agreed && <div style={{ marginTop: 8 }}><div className="small sub" style={{ marginBottom: 4 }}>확정 당시 조건 ({ymd(app.agreed.at)}) · 공고가 바뀌어도 그대로 적용됩니다</div><BenefitTags benefits={app.agreed.benefits} /></div>}
           </div>
           <StagePill stage={app.stage} />
         </div>
@@ -113,7 +114,7 @@ export function Work() {
         {contracts.length === 0 ? <Empty title="아직 계약서가 오지 않았습니다">기업이 계약서를 보내면 알림으로 알려드립니다.</Empty> : contracts.map((c) => (
           <Card key={c.id}>
             <div className="row-between"><b>{c.kind === '근로계약' ? '근로계약 (직접 고용)' : '기술용역 계약'}</b>{c.worker_signed_at ? <Pill tone="ok">서명 완료</Pill> : <Pill tone="beam">서명 필요</Pill>}</div>
-            <div style={{ margin: '10px 0' }}><KV items={[['급여', pay(c.pay) + ' (세전)'], ['기간', `${ymd(c.start_date)} – ${ymd(c.end_date)}`], ['기업 서명', c.company_signed_at ? ymd(c.company_signed_at) : '아직'], ['내 서명', c.worker_signed_at ? ymd(c.worker_signed_at) : '아직']]} /></div>
+            <div style={{ margin: '10px 0' }}><KV items={[['급여', payOrTbd(c.pay)], ['기간', `${ymd(c.start_date)} – ${ymd(c.end_date)}`], ['기업 서명', c.company_signed_at ? ymd(c.company_signed_at) : '아직'], ['내 서명', c.worker_signed_at ? ymd(c.worker_signed_at) : '아직']]} /></div>
             {c.terms && <div className="box w-terms">{c.terms}</div>}
             {!c.worker_signed_at && <div style={{ marginTop: 12 }}><Button block onClick={() => { setSign(c); setSignName('') }}>내용 확인하고 서명하기</Button></div>}
           </Card>
@@ -145,7 +146,7 @@ export function Work() {
             {att.map((a) => (
               <Card key={a.id}>
                 <div className="row-between"><b className="num">{ym(a.month)}</b><Pill tone={ATT_TONE[a.status][0]}>{ATT_TONE[a.status][1]}</Pill></div>
-                <div style={{ margin: '10px 0' }}><KV items={[['출근일 / 근무일수', `${a.work_days}일 / ${a.total_days}일`], ['월 급여', pay(a.monthly_pay)], ['이번 달 금액 (일할)', <b className="num">{prorate(a.monthly_pay, a.work_days, a.total_days).toLocaleString('ko-KR')}만원</b>]]} /></div>
+                <div style={{ margin: '10px 0' }}><KV items={[['출근일 / 근무일수', `${a.work_days}일 / ${a.total_days}일`], ['월 급여', payOrTbd(a.monthly_pay)], ['이번 달 금액 (일할)', <b className="num">{prorate(a.monthly_pay, a.work_days, a.total_days).toLocaleString('ko-KR')}만원</b>]]} /></div>
                 {a.note && <div className="box small">{a.status === 'disputed' ? '내 이의: ' : '메모: '}{a.note}</div>}
                 {a.status === 'submitted' && (
                   <div className="row" style={{ marginTop: 10 }}>
@@ -195,7 +196,7 @@ export function Work() {
         footer={<Button size="lg" block disabled={busy || signName.trim() !== user.name} onClick={doSign}>서명하기</Button>}>
         {sign && (
           <div className="stack">
-            <KV items={[['계약 형태', sign.kind === '근로계약' ? '근로계약 (직접 고용)' : '기술용역'], ['급여', pay(sign.pay) + ' (세전)'], ['기간', `${ymd(sign.start_date)} – ${ymd(sign.end_date)}`]]} />
+            <KV items={[['계약 형태', sign.kind === '근로계약' ? '근로계약 (직접 고용)' : '기술용역'], ['급여', payOrTbd(sign.pay)], ['기간', `${ymd(sign.start_date)} – ${ymd(sign.end_date)}`]]} />
             {sign.terms && <div className="box w-terms">{sign.terms}</div>}
             <Field label={`내용을 확인했으면 이름 "${user.name}" 을(를) 그대로 입력하세요`} hint="이름이 정확히 같아야 서명 버튼이 켜집니다.">
               <Input id="sign-name" autoComplete="off" value={signName} onChange={(e) => setSignName(e.target.value)} placeholder={user.name} />

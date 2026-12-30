@@ -154,6 +154,8 @@ export interface Site {
   positions: Position[]
   benefits: Benefits
   pay_day: string // '익월 15일'
+  /** true 면 공고에 금액을 숨기고 '급여 협의'로만 보인다. 실제 금액은 픽 이후 당사자끼리 정한다 */
+  pay_negotiable?: boolean
   description: string
   required_docs: string[] // 해외: 여권 전체 페이지 등
   required_course_ids: string[] // 수료 시 조건 충족으로 보는 교육
@@ -171,6 +173,17 @@ export type AppStage = 'applied' | 'reviewing' | 'picked' | 'confirmed' | 'rejec
 export const STAGE_LABEL: Record<AppStage, string> = {
   applied: '새 지원', reviewing: '검토 중', picked: '픽', confirmed: '확정', rejected: '불합격', withdrawn: '지원 취소',
 }
+/** 확정 시점에 굳힌 조건. 이후 기업이 공고를 고쳐도 확정자에게는 이 값이 유지된다 */
+export interface AgreedTerms {
+  pay: number // 만원/월
+  pay_no_housing: number | null
+  benefits: Benefits
+  pay_day: string
+  work_pattern: string
+  start_date: string
+  end_date: string
+  at: string // 확정 시각
+}
 export interface Application {
   id: string
   site_id: string
@@ -182,6 +195,7 @@ export interface Application {
   message: string
   team_id: string | null
   history: { stage: AppStage; at: string }[]
+  agreed?: AgreedTerms | null // 확정 전에는 없음
   created_at: string
   updated_at: string
 }

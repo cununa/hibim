@@ -52,7 +52,7 @@ export function ApplyModal({ open, onClose, site, profile, user, ownerId, fit, t
             return (
               <label key={p.grade} className="w-pos" style={{ cursor: 'pointer', borderColor: p.grade === grade ? 'var(--ink)' : undefined }}>
                 <span className="w-pos-head">
-                  <span className="row"><input type="radio" name="apply-grade" checked={p.grade === grade} onChange={() => setGrade(p.grade)} style={{ accentColor: 'var(--ink)' }} /><b>{p.grade}</b><span className="num">{pay(p.pay)}</span></span>
+                  <span className="row"><input type="radio" name="apply-grade" checked={p.grade === grade} onChange={() => setGrade(p.grade)} style={{ accentColor: 'var(--ink)' }} /><b>{p.grade}</b><span className="num">{site.pay_negotiable || !p.pay ? "협의" : pay(p.pay)}</span></span>
                   <span className={c.ok ? 'w-ok' : 'w-lack'}>{c.ok ? '충족' : '기준 미달'}</span>
                 </span>
               </label>

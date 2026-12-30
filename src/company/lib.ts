@@ -1,4 +1,5 @@
 // 기업 화면 공용 도우미 (계산은 lib/grade, lib/fit, lib/format 을 그대로 쓴다)
+import { snapshotTerms } from '@/lib/terms'
 import { api } from '@/api'
 import { notify } from '@/lib/notify'
 import { nowIso, today } from '@/lib/format'
@@ -56,7 +57,10 @@ const STAGE_NOTICE: Record<AppStage, (site: Site, reason?: string) => [string, s
 
 /** 지원 단계 변경: applications 갱신(history 추가) + 인력에게 알림 */
 export async function moveStage(app: Application, stage: AppStage, site: Site, reason?: string): Promise<Application> {
-  const next = await api.db.update('applications', app.id, { stage, history: [...(app.history ?? []), { stage, at: nowIso() }] })
+  const patch: Partial<Application> = { stage, history: [...(app.history ?? []), { stage, at: nowIso() }] }
+  // 확정하는 순간의 급여·지원 조건을 굳힌다. 이후 공고를 고쳐도 확정자 조건은 그대로다
+  if (stage === 'confirmed' && !app.agreed) patch.agreed = snapshotTerms(site, app.grade, nowIso())
+  const next = await api.db.update('applications', app.id, patch)
   const n = STAGE_NOTICE[stage](site, reason)
   if (n) await notify(app.worker_id, n[0], n[1], '/me/applications')
   return next

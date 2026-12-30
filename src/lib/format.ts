@@ -5,6 +5,8 @@ export const nowIso = () => new Date().toISOString()
 
 /** 만원 단위 월급 표기: 450 → '월 450만' */
 export const pay = (manwon: number) => `월 ${manwon.toLocaleString('ko-KR')}만`
+/** 계약·정산 금액 표기. 0 이면 사이트 밖에서 정한 것으로 본다 */
+export const payOrTbd = (manwon: number) => (manwon > 0 ? pay(manwon) : '별도 합의')
 export const won = (n: number) => n.toLocaleString('ko-KR') + '원'
 export const ymd = (iso: string | null | undefined) => (iso ? iso.slice(0, 10).replace(/-/g, '.') : '-')
 export const ym = (iso: string | null | undefined) => (iso ? iso.slice(0, 7).replace('-', '.') : '-')
@@ -47,8 +49,9 @@ export function benefitTags(b: Benefits): string[] {
 }
 
 export function payRange(site: Site): string {
-  const pays = site.positions.map((p) => p.pay)
-  if (!pays.length) return '협의'
+  if (site.pay_negotiable) return '급여 협의'
+  const pays = site.positions.map((p) => p.pay).filter((n) => n > 0)
+  if (!pays.length) return '급여 협의'
   const lo = Math.min(...pays), hi = Math.max(...pays)
   return lo === hi ? pay(lo) : `월 ${lo.toLocaleString('ko-KR')}–${hi.toLocaleString('ko-KR')}만`
 }
