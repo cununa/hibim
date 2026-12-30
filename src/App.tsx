@@ -37,7 +37,7 @@ function Shell() {
     <div className="app">
       {api.mode === 'demo' && (
         <div className="demo-bar">데모 모드입니다. 입력한 내용은 이 브라우저에만 저장됩니다.
-          <button onClick={() => { resetDemo(); location.assign(import.meta.env.BASE_URL) }}>처음 상태로</button>
+          <button onClick={() => { resetDemo(); location.reload() }}>처음 상태로</button>
         </div>
       )}
       <header className="header">
