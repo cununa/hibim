@@ -83,16 +83,16 @@ export const demoApi: Api = {
       let rows = load()[table] as Tables[K][]
       if (opts.eq) {
         const e = Object.entries(opts.eq)
-        rows = rows.filter((r) => e.every(([k, v]) => (r as Record<string, unknown>)[k] === v))
+        rows = rows.filter((r) => e.every(([k, v]) => (r as unknown as Record<string, unknown>)[k] === v))
       }
       if (opts.in) {
         const { col, values } = opts.in
-        rows = rows.filter((r) => values.includes((r as Record<string, never>)[col]))
+        rows = rows.filter((r) => values.includes((r as unknown as Record<string, never>)[col]))
       }
       if (opts.order) {
         const { col, asc = true } = opts.order
         rows = [...rows].sort((a, b) => {
-          const x = (a as Record<string, never>)[col], y = (b as Record<string, never>)[col]
+          const x = (a as unknown as Record<string, never>)[col], y = (b as unknown as Record<string, never>)[col]
           return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1)
         })
       }
