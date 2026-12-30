@@ -26,7 +26,10 @@ function Shell() {
   const { user } = useAuth()
   const loc = useLocation()
   const nav = useNavigate()
-  const area = loc.pathname.startsWith('/admin') ? 'admin' : loc.pathname.startsWith('/biz') ? 'company' : 'worker'
+  // 공용 화면(/notifications)에서는 로그인한 역할의 메뉴를 유지한다
+  const shared = loc.pathname.startsWith('/notifications')
+  const area = loc.pathname.startsWith('/admin') || (shared && user?.role === 'admin') ? 'admin'
+    : (loc.pathname.startsWith('/biz') && loc.pathname !== '/biz/start') || (shared && user?.role === 'company') ? 'company' : 'worker'
   const items: NavItem[] = area === 'admin' ? adminNav : area === 'company' ? companyNav : user?.role === 'worker' ? workerNav : publicNav
   const unread = useUnread(user?.id, loc.pathname)
   useEffect(() => { window.scrollTo(0, 0) }, [loc.pathname])

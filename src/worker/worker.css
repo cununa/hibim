@@ -1,0 +1,61 @@
+/* 인력·공개 화면 전용 스타일 (접두어 w-) */
+.w-hello{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.w-hello em{font-style:normal;box-shadow:inset 0 -9px 0 var(--beam)}
+.w-search{display:flex;gap:8px;margin:12px 0 10px}
+.w-search .input{flex:1;min-width:0}
+.w-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 12px}
+.w-toolbar select{width:auto;min-height:36px;padding:6px 10px;font-size:13.5px;font-weight:600}
+.w-chipsep{flex:0 0 1px;align-self:stretch;background:var(--line);margin:4px 2px}
+.w-banners{display:grid;gap:10px;margin-bottom:14px}
+.w-banner{display:block;position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px}
+.w-banner::after{content:"";position:absolute;right:-20px;top:50%;width:55%;height:34px;transform:translateY(-50%);background:var(--beam);opacity:.22;clip-path:polygon(0 42%,100% 0,100% 100%,0 58%)}
+.w-banner>*{position:relative;z-index:1}
+.w-banner .w-banner-title{font-size:16.5px;font-weight:800;line-height:1.35;margin:6px 0 2px}
+.w-banner .w-banner-meta{font-size:13px;color:#C9D1E0}
+.w-banner .w-banner-pay{font-weight:800;color:var(--beam);font-variant-numeric:tabular-nums}
+.w-adtag{display:inline-block;font-size:11px;font-weight:700;line-height:18px;padding:0 6px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);white-space:nowrap}
+.w-banner .w-adtag{background:transparent;border-color:rgba(255,255,255,.4);color:#E6EAF2}
+.w-fitpill{display:inline-block;font-size:12px;font-weight:800;line-height:22px;padding:0 9px;border-radius:99px;background:var(--ink);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.w-fitpill b{color:var(--beam)}
+.site-cover .cover-l{flex-wrap:wrap;max-width:calc(100% - 110px)}
+.w-cover-lg{height:112px;border-radius:14px}
+.w-pos{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:6px;background:var(--surface)}
+.w-pos-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.w-pos-pay{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.w-ok{color:var(--ok);font-weight:700;font-size:13px}
+.w-lack{color:var(--warn);font-weight:700;font-size:13px}
+.w-list{display:grid}
+.w-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.w-item:last-child{border-bottom:0;padding-bottom:0}
+.w-item:first-child{padding-top:0}
+.w-tl{list-style:none;display:grid;gap:4px;margin-top:4px}
+.w-tl li{position:relative;padding-left:16px;font-size:13px;color:var(--ink2)}
+.w-tl li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--line)}
+.w-tl li:last-child::before{background:var(--beam)}
+.w-tl li:last-child{color:var(--ink);font-weight:600}
+.w-seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-shrink:0}
+.w-seg button{padding:5px 12px;font-size:13px;font-weight:700;color:var(--ink3);background:var(--surface)}
+.w-seg button+button{border-left:1px solid var(--line)}
+.w-seg button.on{background:var(--ink);color:#fff}
+.w-years{font-size:17px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.w-noti{display:block;width:100%;text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
+.w-noti:last-child{border-bottom:0}
+.w-noti.unread{background:var(--beam-soft)}
+.w-noti-title{font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.w-noti-title span{font-weight:500;font-size:12.5px;color:var(--ink3);flex-shrink:0}
+.w-cta-info{flex:1;min-width:0;font-size:13px;color:var(--ink2);line-height:1.4}
+.w-cta-info b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.w-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;font-weight:800;letter-spacing:.08em}
+.w-terms{white-space:pre-wrap;font-size:14px;max-height:220px;overflow-y:auto}
+.w-auth{max-width:420px;margin:0 auto}
+.w-stars{display:flex;gap:6px}
+.w-cand{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.w-cand:last-child{border-bottom:0}
+.w-cand input{width:18px;height:18px;margin-top:3px;accent-color:var(--ink);flex-shrink:0}
+.modal-foot .btn{flex:1}
+@media (min-width:760px){
+  .w-hello{font-size:23px}
+  .modal-foot .btn{flex:0 0 auto}
+  .w-banners{grid-template-columns:repeat(2,1fr)}
+  .w-banners.one{grid-template-columns:1fr}
+}
