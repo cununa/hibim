@@ -7,9 +7,10 @@ import { useAuth } from '@/lib/auth'
 import { useQuery } from '@/lib/useQuery'
 import { computeFit } from '@/lib/fit'
 import { adActive, monthsSpan, payRange } from '@/lib/format'
-import { Button, Chip, ChipSelect, Empty, ErrorBox, Input, Loading, Modal, Select } from '@/ui'
+import { Button, Chip, ChipSelect, Empty, ErrorBox, Input, Loading, Modal, Pill, Section, Select } from '@/ui'
 import { SiteCard } from '../parts/SiteCard'
 import { companyLabel, seatsLeft } from '../parts/data'
+import { UPCOMING } from '../parts/upcoming'
 
 type Sort = 'fit' | 'new' | 'pay' | 'deadline'
 interface Filters { q: string; sectors: Sector[]; trades: Trade[]; domestic: boolean; overseas: boolean; housing: boolean; grades: Grade[]; clients: string[]; sort: Sort }
@@ -71,6 +72,20 @@ export function Home() {
     return [...rows.filter(pinned), ...rows.filter((s) => !pinned(s))]
   }, [d, f, fits, coName])
 
+  // 준비 중 현장: 검색어·국내/해외·분야·Scan to BIM 공종 조건만 따른다 (급여·등급 정보가 아직 없다)
+  const soon = useMemo(() => {
+    const kw = f.q.trim().toLowerCase()
+    const scanOnly = f.trades.length > 0 && f.trades.every((t) => t === 'Scan to BIM')
+    if (f.housing || f.grades.length || f.clients.length || (f.trades.length && !scanOnly)) return []
+    return UPCOMING.filter((u) => {
+      if (kw && ![u.title, u.region, u.country, u.sector, u.scan ? 'scan to bim 스캔' : ''].join(' ').toLowerCase().includes(kw)) return false
+      if (f.sectors.length && !f.sectors.includes(u.sector)) return false
+      if (f.domestic !== f.overseas && u.overseas !== f.overseas) return false
+      if (scanOnly && !u.scan) return false
+      return true
+    })
+  }, [f])
+
   const banners = (d?.sites ?? []).filter((s) => adActive(s) && s.ad_tier === 'banner').slice(0, 2)
   const moreCount = f.trades.length + f.grades.length + f.clients.filter((c) => c !== '삼성' && c !== 'SK').length
   const anyFilter = !!(f.q || f.sectors.length || f.trades.length || f.domestic || f.overseas || f.housing || f.grades.length || f.clients.length)
@@ -114,6 +129,13 @@ export function Home() {
             </div>
           )}
 
+          {!anyFilter && (
+            <Link to="/scan" className="w-scanlink card-hover">
+              <span><b>Scan to BIM</b><span className="small sub">오래된 공장 개선, 공장 디지털 전환, 주기 스캔 공정 기록</span></span>
+              <span className="link small" style={{ flexShrink: 0 }}>서비스 보기</span>
+            </Link>
+          )}
+
           {isWorker && d && !d.profile && (
             <div className="box box-beam row-between" style={{ marginBottom: 14 }}>
               <span className="small">프로필을 채우면 나와 맞는 현장을 먼저 보여드립니다.</span>
@@ -127,6 +149,30 @@ export function Home() {
             <div className="site-grid">
               {list.map((s) => <SiteCard key={s.id} site={s} company={coName.get(s.company_id) ?? '확인 중인 기업'} left={seatsLeft(s, d!.confirmed)} fit={fits.get(s.id) ?? null} />)}
             </div>
+          )}
+
+          {soon.length > 0 && (
+            <Section title={<>준비 중인 현장 <span className="small muted num">{soon.length}</span></>}
+              right={<span className="small muted">아직 지원을 받지 않습니다</span>}>
+              <div className="site-grid">
+                {soon.map((u) => (
+                  <div key={u.id} className="w-soon">
+                    <div className="w-soon-top">
+                      <Pill tone="warn">준비 중</Pill>
+                      <Pill tone="mute">{u.sector}</Pill>
+                      {u.overseas && <Pill tone="blue">해외 · {u.country}</Pill>}
+                      {u.scan && <Pill tone="beam">Scan to BIM</Pill>}
+                    </div>
+                    <div className="w-soon-title">{u.title}</div>
+                    <div className="site-meta">{u.overseas ? `${u.country} ${u.region}` : u.region} · 모집 조건은 열릴 때 공개</div>
+                  </div>
+                ))}
+              </div>
+              <p className="small muted" style={{ marginTop: 10 }}>
+                {isWorker ? <>프로필을 채워 두면 현장이 열릴 때 조건이 맞는 분께 먼저 알립니다. <Link to="/me/profile" className="link">프로필 채우기</Link></>
+                  : <>가입하고 프로필을 올려 두면 현장이 열릴 때 먼저 알립니다. <Link to="/signup" className="link">30초 가입</Link></>}
+              </p>
+            </Section>
           )}
         </>
       )}

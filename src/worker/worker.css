@@ -59,3 +59,24 @@
   .w-banners{grid-template-columns:repeat(2,1fr)}
   .w-banners.one{grid-template-columns:1fr}
 }
+
+/* Scan to BIM 소개 · 준비 중 현장 */
+.w-scan-hero{padding:8px 0 4px;display:grid;gap:8px;max-width:720px}
+.w-scan-hero h1{font-size:26px;letter-spacing:-.02em;text-wrap:balance}
+.w-scan-hero h1 em{font-style:normal;box-shadow:inset 0 -10px 0 var(--beam)}
+.w-scan-hero .pill{justify-self:start}
+.w-scan-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.w-scan-use{display:grid;gap:6px;align-content:start}
+.w-scan-steps{list-style:none;display:grid;gap:10px}
+.w-scan-steps li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.w-scan-n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.w-soon{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.w-soon-top{display:flex;gap:4px;flex-wrap:wrap}
+.w-soon-title{font-size:15px;font-weight:700;line-height:1.35}
+.w-scanlink{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.w-scanlink b{display:block;font-size:15px}
+@media (min-width:768px){
+  .w-scan-hero h1{font-size:34px}
+  .w-scan-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1080px){ .w-scan-grid{grid-template-columns:repeat(4,1fr)} }

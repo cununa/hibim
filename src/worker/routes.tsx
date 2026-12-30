@@ -15,9 +15,11 @@ import { Work } from './pages/Work'
 import { Courses, CourseDetail } from './pages/Courses'
 import { Team } from './pages/Team'
 import { Notifications } from './pages/Notifications'
+import { Scan } from './pages/Scan'
 
 export const publicNav: NavItem[] = [
   { to: '/', label: '현장 찾기', end: true },
+  { to: '/scan', label: 'Scan to BIM' },
   { to: '/courses', label: '교육' },
 ]
 export const workerNav: NavItem[] = [
@@ -35,6 +37,7 @@ export const workerRoutes: RouteObject[] = [
   { path: '/sites/:id', element: <SiteDetail /> },
   { path: '/login', element: <Login /> },
   { path: '/signup', element: <Signup /> },
+  { path: '/scan', element: <Scan /> },
   { path: '/courses', element: <Courses /> },
   { path: '/courses/:id', element: <CourseDetail /> },
   { path: '/notifications', element: <RequireRole role={['worker', 'company', 'admin']}><Notifications /></RequireRole> },
