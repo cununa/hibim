@@ -63,8 +63,8 @@ export function Section({ title, right, children }: { title: ReactNode; right?: 
 export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return <div className="stat"><div className="stat-label">{label}</div><div className="stat-value">{value}</div>{hint && <div className="stat-hint">{hint}</div>}</div>
 }
-export function Empty({ title, children }: { title: string; children?: ReactNode }) {
-  return <div className="empty"><b>{title}</b>{children && <div>{children}</div>}</div>
+export function Empty({ title, children, art }: { title: string; children?: ReactNode; art?: string }) {
+  return <div className="empty">{art && <img className="empty-art" src={art} alt="" />}<b>{title}</b>{children && <div>{children}</div>}</div>
 }
 export function Loading() { return <div className="spinner" role="status" aria-label="불러오는 중" /> }
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {

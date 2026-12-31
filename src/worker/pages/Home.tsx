@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth'
 import { useQuery } from '@/lib/useQuery'
 import { computeFit } from '@/lib/fit'
 import { adActive, monthsSpan, payRange } from '@/lib/format'
+import emptyArt from '@/assets/empty.webp'
 import { Button, Chip, ChipSelect, Empty, ErrorBox, Input, Loading, Modal, Pill, Section, Select } from '@/ui'
 import { SiteCard } from '../parts/SiteCard'
 import { companyLabel, seatsLeft } from '../parts/data'
@@ -144,7 +145,7 @@ export function Home() {
           )}
 
           {list.length === 0 ? (
-            <Empty title="조건에 맞는 현장이 없습니다">{anyFilter ? <Button variant="text" onClick={() => setF({ ...INIT, sort: f.sort })}>조건 지우고 전체 보기</Button> : '새 현장이 올라오면 여기에 보입니다.'}</Empty>
+            <Empty art={emptyArt} title="조건에 맞는 현장이 없습니다">{anyFilter ? <Button variant="text" onClick={() => setF({ ...INIT, sort: f.sort })}>조건 지우고 전체 보기</Button> : '새 현장이 올라오면 여기에 보입니다.'}</Empty>
           ) : (
             <div className="site-grid">
               {list.map((s) => <SiteCard key={s.id} site={s} company={coName.get(s.company_id) ?? '확인 중인 기업'} left={seatsLeft(s, d!.confirmed)} fit={fits.get(s.id) ?? null} />)}

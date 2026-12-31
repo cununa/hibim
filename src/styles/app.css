@@ -198,3 +198,99 @@ textarea.input{resize:vertical;line-height:1.55}
 }
 @media (min-width:1080px){ .site-grid{grid-template-columns:repeat(3,1fr)} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+
+/* ── v6: 흰 종이, 잉크 글자. 강조는 크기와 굵기로만 하고, 노랑은 지원 단추 한 곳에만 쓴다. ── */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunk:#F7F6F3;
+  --ink:#111110; --ink2:#44423F; --ink3:#73706A; --line:#E9E7E2;
+  --beam:#FFC400; --beam-ink:#111110; --beam-soft:#F7F6F3;
+  --blue:#111110; --blue-soft:#F7F6F3;
+  --shadow:none; --header-h:60px;
+}
+h1{letter-spacing:-.03em} h2{letter-spacing:-.02em}
+:focus-visible{outline-color:var(--ink)}
+.link{text-decoration:underline;text-underline-offset:3px}
+.header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.logo{color:var(--ink);font-weight:700;font-size:19px;letter-spacing:-.03em;gap:9px}
+.logo img{width:30px;height:30px}
+.logo small{color:var(--ink3);border:0;padding:0;font-size:13px;font-weight:500}
+.nav{gap:20px}
+.nav a{padding:0;border-radius:0;font-weight:500;font-size:15px;color:var(--ink3)}
+.nav a:hover{color:var(--ink)}
+.nav a.active{color:var(--ink);background:none;font-weight:700}
+.header-right a,.header-right button{color:var(--ink)}
+.header-right .cta{background:var(--ink);color:#fff}
+.bell b{background:var(--ink);color:#fff}
+.tabbar a::before{display:none}
+.tabbar a.active{font-weight:700}
+.demo-bar{background:var(--sunk);color:var(--ink2)}
+.card-hover:hover{box-shadow:none;transform:none;border-color:var(--ink)}
+.btn{font-weight:600;border-radius:8px}
+.btn-lg{border-radius:10px}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover:not(:disabled){filter:none;background:#2B2A28}
+.btn-apply{background:var(--beam);color:var(--ink)}
+.btn-apply:hover:not(:disabled){background:#F2BA00}
+.btn-text{text-decoration:underline;text-underline-offset:3px}
+.chip{border-radius:8px;font-weight:500}
+.chip.on{font-weight:600}
+.pill{border-radius:5px;font-weight:600}
+.pill-beam{background:var(--ink);color:#fff}
+.pill-blue{background:var(--sunk);color:var(--ink2)}
+.tag{background:var(--sunk);color:var(--ink2);border-radius:5px;font-weight:500}
+.tag-mute{color:var(--ink3)}
+.tag-blue{background:var(--sunk);color:var(--ink2)}
+.input{border-radius:8px}
+.input:focus{box-shadow:none;border-color:var(--ink);outline:1px solid var(--ink)}
+.tab.on{border-bottom-color:var(--ink)}
+.tab-count{border-radius:5px}
+.progress i{background:var(--ink)}
+.stat-value{font-weight:700}
+.empty{border-style:solid}
+.empty-art{display:block;width:100%;max-width:230px;height:auto;margin:0 auto 12px}
+.table th{background:#fff;border-bottom-color:var(--ink)}
+.toast{border-radius:10px}
+.site-card{border-radius:12px}
+.site-card.ad{border-color:var(--line);box-shadow:none}
+.site-card:hover{border-color:var(--ink)}
+.site-cover,.site-cover[data-sector]{height:auto;background:none;padding:12px 14px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.site-cover::after{display:none}
+.site-cover .cover-l,.site-cover .cover-r{position:static;max-width:none}
+.site-pay{font-weight:700}
+.site-left{color:var(--ink2);font-weight:600}
+.sticky-cta{box-shadow:none;border-color:var(--ink)}
+.cand.pick{box-shadow:none;border-color:var(--ink)}
+/* 인력·공개 화면 */
+.w-hello{font-size:28px;font-weight:700;letter-spacing:-.035em;line-height:1.2}
+.w-hello em{box-shadow:none}
+.w-banner{background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:12px}
+.w-banner::after{display:none}
+.w-banner .w-banner-title{font-weight:700}
+.w-banner .w-banner-meta{color:var(--ink3)}
+.w-banner .w-banner-pay{color:var(--ink);font-weight:700}
+.w-banner .w-adtag{border-color:var(--line);color:var(--ink2)}
+.w-fitpill{border-radius:5px;font-weight:600}
+.w-fitpill b{color:#fff}
+.w-cover-lg{border-radius:0;padding:0}
+.w-tl li:last-child::before{background:var(--ink)}
+.w-scan-hero h1{letter-spacing:-.035em}
+.w-scan-hero h1 em{box-shadow:none}
+.w-soon{border-style:solid;border-radius:12px}
+.w-scanlink{border-radius:12px}
+/* 기업 화면 */
+.b-hero{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.b-hero h1{letter-spacing:-.035em}
+.b-hero p{color:var(--ink2)}
+.b-hero em{color:var(--ink)}
+.b-step{background:var(--ink);color:#fff}
+.b-savebar{box-shadow:none;border-color:var(--ink)}
+/* 관리자 화면 */
+.a-qcard:hover{box-shadow:none;border-color:var(--ink)}
+.a-qcard.hot{border-color:var(--ink);box-shadow:none}
+.a-qcard em{text-decoration:underline;text-underline-offset:3px}
+.a-links a{border-radius:8px}
+.a-bar.on i{background:var(--ink)}
+.a-bar:hover i{background:var(--ink2)}
+.a-fill-beam{background:var(--ink)}
+.a-fill-blue{background:var(--ink3)}
+@media (min-width:760px){ .w-hello{font-size:40px} }

@@ -86,13 +86,13 @@ export function SiteDetail() {
   } else if (closed) {
     cta = <><div className="w-cta-info"><b>{payRange(site)}</b>모집이 끝난 현장입니다</div><Button disabled>마감</Button></>
   } else if (!user) {
-    cta = <><div className="w-cta-info"><b>{payRange(site)}</b>{left}자리 남음 · {dday(site.deadline)}</div><Button size="lg" onClick={() => nav('/login?next=' + encodeURIComponent(here))}>바로 지원</Button></>
+    cta = <><div className="w-cta-info"><b>{payRange(site)}</b>{left}자리 남음 · {dday(site.deadline)}</div><Button size="lg" className="btn-apply" onClick={() => nav('/login?next=' + encodeURIComponent(here))}>바로 지원</Button></>
   } else if (!isWorker) {
     cta = <><div className="w-cta-info"><b>{payRange(site)}</b>지원은 인력 계정으로만 할 수 있습니다</div><Button disabled>바로 지원</Button></>
   } else if (!profileReady(profile)) {
-    cta = <><div className="w-cta-info"><b>{payRange(site)}</b>경력이나 공종을 먼저 적어 주세요</div><Button size="lg" onClick={() => nav('/me/profile?next=' + encodeURIComponent(here))}>프로필 쓰고 지원</Button></>
+    cta = <><div className="w-cta-info"><b>{payRange(site)}</b>경력이나 공종을 먼저 적어 주세요</div><Button size="lg" className="btn-apply" onClick={() => nav('/me/profile?next=' + encodeURIComponent(here))}>프로필 쓰고 지원</Button></>
   } else {
-    cta = <><div className="w-cta-info"><b>{payRange(site)}</b>{left}자리 남음 · {dday(site.deadline)}</div><Button size="lg" onClick={() => setApplyOpen(true)}>바로 지원</Button></>
+    cta = <><div className="w-cta-info"><b>{payRange(site)}</b>{left}자리 남음 · {dday(site.deadline)}</div><Button size="lg" className="btn-apply" onClick={() => setApplyOpen(true)}>바로 지원</Button></>
   }
 
   return (

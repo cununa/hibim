@@ -42,7 +42,7 @@ export function ApplyModal({ open, onClose, site, profile, user, ownerId, fit, t
 
   return (
     <Modal open={open} title="바로 지원" onClose={onClose}
-      footer={<Button size="lg" block disabled={busy || !picked} onClick={submit}>{busy ? '지원하는 중' : `${grade}으로 지원 완료`}</Button>}>
+      footer={<Button size="lg" block className="btn-apply" disabled={busy || !picked} onClick={submit}>{busy ? '지원하는 중' : `${grade}으로 지원 완료`}</Button>}>
       <div className="stack">
         <div className="small sub">{site.title}</div>
         <div className="stack-sm" role="radiogroup" aria-label="지원 등급">
