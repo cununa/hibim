@@ -5,6 +5,7 @@ import { api } from '@/api'
 import { resetDemo } from '@/api/demo'
 import { AuthProvider, RequireRole, useAuth } from '@/lib/auth'
 import { ToastProvider } from '@/ui'
+import markUrl from '@/assets/hibim_mark_white.svg'
 import { workerRoutes, workerNav, publicNav } from '@/worker/routes'
 import { companyRoutes, companyNav } from '@/company/routes'
 import { adminRoutes, adminNav } from '@/admin/routes'
@@ -42,7 +43,7 @@ function Shell() {
       )}
       <header className="header">
         <div className="header-in">
-          <Link to={area === 'admin' ? '/admin' : area === 'company' ? '/biz' : '/'} className="logo"><i />하이빔{area !== 'worker' && <small>{area === 'admin' ? '관리자' : '기업'}</small>}</Link>
+          <Link to={area === 'admin' ? '/admin' : area === 'company' ? '/biz' : '/'} className="logo"><img src={markUrl} alt="" />하이빔{area !== 'worker' && <small>{area === 'admin' ? '관리자' : '기업'}</small>}</Link>
           <nav className="nav" aria-label="주 메뉴">{items.map((i) => <NavLink key={i.to} to={i.to} end={i.end}>{i.label}</NavLink>)}</nav>
           <div className="header-right">
             {user ? (
