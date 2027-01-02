@@ -26,8 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # 전용 도메인(https://www.hibim.co.kr/)의 맨 위 경로에서 열린다.
-          VITE_BASE: /
+          # 전용 도메인 등록 전까지는 프로젝트 페이지 하위 경로(/<저장소>/)에 맞춘다.
+          VITE_BASE: /${{ github.event.repository.name }}/
           # 정적 호스팅이라 새로고침해도 깨지지 않도록 해시 라우팅을 쓴다.
           VITE_ROUTER: hash
       - uses: actions/upload-pages-artifact@v3
