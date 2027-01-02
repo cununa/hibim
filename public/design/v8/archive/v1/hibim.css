@@ -1,0 +1,93 @@
+/* 하이빔 공용 스타일. 흰 종이 + 잉크 검정, 노랑이 주색, 파랑·빨강은 그림에서만. 한 가지 테마(밝은 종이)로 고정. */
+:root{
+  color-scheme:light;
+  --paper:#FFFFFF; --g100:#F9F9F7; --g200:#F4F3F0; --g300:#DEDCD7; --g500:#77736D; --g700:#474542;
+  --ink:#111110; --yellow:#FFC400; --yellow-soft:#FFF3C4; --blue:#1F6FEB; --red:#F0452B;
+  --f:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.narrow{max-width:760px}
+/* 머리 */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--g200)}
+.top-in{display:flex;align-items:center;gap:22px;height:60px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.03em}
+.logo [data-art]{width:30px;flex:none}
+.logo svg{width:100%;height:auto;display:block}
+.menu{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.menu a{padding:6px 10px;font-size:15px;font-weight:500;color:var(--g500);white-space:nowrap}
+.menu a:hover{color:var(--ink)}
+.menu a[aria-current="page"]{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15.5px;padding:10px 16px;border-radius:10px;white-space:nowrap;border:1.5px solid var(--ink)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-key{background:var(--yellow);color:var(--ink)}
+.btn-line{background:var(--paper)}
+.btn-lg{font-size:17px;padding:13px 22px;border-radius:12px}
+/* 글자 */
+.display{font-size:clamp(40px,7.2vw,84px);line-height:1.04;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+h2,.h2{font-size:clamp(30px,4.6vw,54px);line-height:1.08;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
+h3,.h3{font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.lede{font-size:clamp(18px,2vw,22px);line-height:1.5;color:var(--g700);max-width:620px}
+.small{font-size:14px}.muted{color:var(--g500)}
+mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--yellow)}
+.eyebrow{font-size:14px;font-weight:700;color:var(--g500);letter-spacing:.01em}
+/* 틀 */
+section{padding:88px 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stack{display:grid;gap:14px;align-content:start}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tile{background:var(--g100);border-radius:16px;padding:24px;display:grid;gap:8px;align-content:start;min-width:0}
+.tile.line{background:var(--paper);border:1.5px solid var(--ink)}
+.tile.dark{background:var(--ink);color:#fff}
+.tile.dark .muted{color:#B7B3AC}
+.chip{display:inline-block;font-size:13px;font-weight:600;line-height:24px;padding:0 10px;border-radius:99px;background:var(--g200);color:var(--g700);white-space:nowrap}
+.chip.k{background:var(--yellow);color:var(--ink)}
+.chip.ink{background:var(--ink);color:#fff}
+.chip.dash{background:none;border:1.5px dashed var(--g500);color:var(--g700);line-height:21px}
+.art{display:block;width:100%;height:auto}
+.dark-band{background:var(--ink);color:#fff}
+.dark-band .lede,.dark-band .muted{color:#B7B3AC}
+footer{border-top:1px solid var(--g200);padding:32px 0 56px;font-size:14px;color:var(--g500)}
+/* 그림 선 */
+.ink{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.inkw{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pf{fill:#fff;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.fi{fill:var(--ink)}.fy{fill:var(--yellow)}.fb{fill:var(--blue)}.fr{fill:var(--red)}.fw{fill:#fff}
+/* 휴대폰 견본 */
+.phone{background:#fff;border:1.5px solid var(--ink);border-radius:28px;padding:16px;font-size:14px;line-height:1.5;display:grid;gap:10px;align-content:start;min-width:0}
+.ph-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--g500)}
+.ph-top b{color:var(--ink);font-size:16px;letter-spacing:-.02em}
+.ph-h{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.card{border:1px solid var(--g300);border-radius:14px;padding:12px 14px;display:grid;gap:6px;background:#fff}
+.card b{font-size:15.5px;letter-spacing:-.01em}
+.card .meta{font-size:12.5px;color:var(--g500)}
+.tags{display:flex;gap:4px;flex-wrap:wrap}
+.tags span{font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--g200);color:var(--g700)}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.pay{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.left{font-size:12px;font-weight:700;color:var(--g700)}
+.cta{display:block;text-align:center;background:var(--yellow);border:1.5px solid var(--ink);font-weight:800;border-radius:12px;padding:11px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px}
+.kv dt{color:var(--g500)}.kv dd{font-weight:600;text-align:right}
+.bar{height:6px;border-radius:99px;background:var(--g200);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yellow)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--g200)}
+thead th{font-size:13px;color:var(--g500);font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--g300);border-radius:14px}
+.tbl table{min-width:560px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--g500)}
+@media (max-width:860px){
+  section{padding:56px 0}
+  .split,.grid3,.grid2{grid-template-columns:1fr;gap:20px}
+  .grid4{grid-template-columns:1fr 1fr}
+  .top .btn-line{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
